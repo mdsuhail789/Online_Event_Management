@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details | EventHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">EventHub</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#events">Events</a></li>
+            </ul>
+            <div class="auth-buttons" id="auth-nav">
+                <!-- Dynamic -->
+            </div>
+        </nav>
+    </header>
+
+    <main class="container page-shell">
+        <div id="event-detail-container" class="event-detail-layout">
+            <div class="event-detail-main">
+                <h1 id="event-title">Loading...</h1>
+                <p id="event-description" style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;"></p>
+                
+                <div class="box">
+                    <h3 style="margin-bottom: 1rem; color: #fff;">Event Information</h3>
+                    <div class="event-detail-info-grid">
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 0.8rem; font-weight: 600;">DATE & TIME</p>
+                            <p id="event-date" style="font-weight: 600; color: #fff;"></p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-muted); font-size: 0.8rem; font-weight: 600;">LOCATION</p>
+                            <p id="event-location" style="font-weight: 600; color: #fff;"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box event-detail-sidebar">
+                <h3 style="margin-bottom: 1.5rem; color: #fff;">Secure Your Spot</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
+                    <span style="color: var(--text-muted);">Available Seats</span>
+                    <span id="event-seats" style="font-weight: 600; color: var(--secondary);">0</span>
+                </div>
+                <div id="booking-feedback" class="booking-feedback" aria-live="polite"></div>
+                <button id="book-now-btn" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">Book Now</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/event-details.js"></script>
+</body>
+</html>

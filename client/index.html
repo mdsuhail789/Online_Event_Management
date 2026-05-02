@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub | Discover and Book Amazing Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">EventHub</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-primary">Sign In</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-copy">
+                <div class="hero-kicker">Premium Event Discovery Platform</div>
+                <h1>Discover exceptional events before everyone else does.</h1>
+                <p>Explore curated live experiences, breakthrough meetups, creative workshops, and unforgettable performances with a premium discovery flow built for modern audiences.</p>
+
+                <div class="hero-actions">
+                    <a href="#events" class="btn btn-primary">Explore Events</a>
+                    <a href="register.html" class="btn btn-secondary">Become an Organizer</a>
+                </div>
+
+                <div class="search-shell">
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search by title, venue, city, or vibe">
+                        <button id="search-btn" class="btn btn-primary">Search</button>
+                    </div>
+
+                    <div class="filter-row">
+                        <button class="filter-chip active" data-category="All">All</button>
+                        <button class="filter-chip" data-category="Music">Music</button>
+                        <button class="filter-chip" data-category="Tech">Tech</button>
+                        <button class="filter-chip" data-category="Workshops">Workshops</button>
+                        <button class="filter-chip" data-category="Sports">Sports</button>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="hero-preview">
+                <div>
+                    <div class="preview-label">Now Trending</div>
+                    <h2 class="preview-title">A cleaner way to plan your next great night out.</h2>
+                    <p>Glassmorphism navigation, smarter discovery, refined spacing, and interactive event previews turn the homepage into a more polished premium product.</p>
+                </div>
+
+                <div class="preview-stats">
+                    <div class="preview-stat">
+                        <strong>24+</strong>
+                        <span>Curated event formats across music, community, tech, and sports.</span>
+                    </div>
+                    <div class="preview-stat">
+                        <strong>Fast Search</strong>
+                        <span>Use category chips plus keyword search to narrow results instantly.</span>
+                    </div>
+                    <div class="preview-stat">
+                        <strong>Book Faster</strong>
+                        <span>Jump directly into event details from elevated preview cards below.</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <div class="container" id="events">
+        <div class="section-head">
+            <div>
+                <h2 class="section-title">Curated Upcoming Events</h2>
+                <p class="section-copy">Premium discovery cards with image-led previews, cleaner hierarchy, and faster actions.</p>
+            </div>
+        </div>
+
+        <div class="event-grid" id="event-list">
+            <div class="event-card">
+                <div class="event-thumb">
+                    <span class="thumb-badge">Oct 15</span>
+                    <span class="thumb-category">Music</span>
+                </div>
+                <div class="event-content">
+                    <div class="event-date">Oct 15, 2026</div>
+                    <h3 class="event-title">Summer Music Festival</h3>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i> Central Park, NYC
+                    </div>
+                    <p class="card-copy">Experience the biggest music festival of the year with top artists from around the world.</p>
+                    <div class="card-actions">
+                        <span class="card-meta">Music event</span>
+                        <a href="event-details.html?id=1" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="logo" style="margin-bottom: 1rem;">EventHub</div>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Connecting people through unforgettable experiences.</p>
+        <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem;">
+            <a href="#" style="color: white;"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" style="color: white;"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color: white;"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.8rem;">&copy; 2026 EventHub. All rights reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

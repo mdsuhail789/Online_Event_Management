@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | EventHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">EventHub</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="bookings.html">My Bookings</a></li>
+            </ul>
+            <div class="auth-buttons" id="auth-nav">
+                <!-- Dynamic -->
+            </div>
+        </nav>
+    </header>
+
+    <main class="container bookings-page">
+        <section class="bookings-hero box">
+            <p class="hero-kicker">Your Tickets</p>
+            <h1 class="section-title">My Bookings</h1>
+            <p class="section-copy">Track your confirmed events, ticket IDs, and upcoming plans in one clean place.</p>
+        </section>
+
+        <section id="bookings-list" class="bookings-list">
+            <!-- Dynamic -->
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('token');
+            if (!token) { window.location.href = 'login.html'; return; }
+
+            const user = JSON.parse(localStorage.getItem('user'));
+            const authNav = document.getElementById('auth-nav');
+            if (user && authNav) {
+                authNav.innerHTML = `
+                    <span style="margin-right: 1rem; font-weight: 600; color: #fff;">Hi, ${user.name}</span>
+                    <button onclick="logout()" class="btn" style="background: rgba(255,255,255,0.1); color: #fff; padding: 0.5rem 1rem; font-size: 0.9rem;">Logout</button>
+                `;
+            }
+
+            const res = await fetch(`/api/bookings/user`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const bookings = await res.json();
+            
+            const list = document.getElementById('bookings-list');
+            if (bookings.length === 0) {
+                list.innerHTML = `
+                    <div class="box bookings-empty">
+                        <h3 style="color: #fff; margin-bottom: 0.75rem;">No bookings yet</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 1.25rem;">You have not reserved any events yet. Explore upcoming experiences and grab your seat.</p>
+                        <a href="index.html#events" class="btn btn-primary">Browse Events</a>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = bookings.map(b => `
+                <article class="box booking-card">
+                    <div class="booking-card__main">
+                        <p class="booking-card__label">Confirmed Booking</p>
+                        <h3 class="booking-card__title">${b.title}</h3>
+                        <div class="booking-card__meta">
+                            <span>${new Date(b.date).toLocaleString()}</span>
+                            <span>${b.location}</span>
+                        </div>
+                    </div>
+                    <div class="booking-card__ticket">
+                        <p class="booking-card__label">Ticket ID</p>
+                        <p class="booking-card__ticket-id">${b.ticket_id}</p>
+                    </div>
+                </article>
+            `).join('');
+        });
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.assign('/index.html');
+        }
+    </script>
+</body>
+</html>
